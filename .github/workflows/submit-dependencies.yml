@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - 'gradle/libs.versions.toml'
+  schedule:
+    - cron: '0 4 * * 1'
   workflow_dispatch:
 
 jobs:
@@ -27,3 +29,7 @@ jobs:
           distribution: temurin
 
       - uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c
+        with:
+          # IntelliJ Platform configurations cannot be force-resolved
+          # ("Could not find bundled plugin") and break the submission.
+          dependency-graph-exclude-projects: ':plugins:approvej-intellij-plugin'
