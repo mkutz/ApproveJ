@@ -17,7 +17,7 @@ repositories { mavenCentral() }
 dependencies {
   compileOnly(libs.maven.plugin.annotations)
   implementation(libs.maven.plugin.api)
-  implementation(libs.maven.core)
+  compileOnly(libs.maven.core)
 }
 
 tasks.jacocoTestReport { reports { xml.required = true } }
@@ -27,6 +27,8 @@ testing {
     getByName<JvmTestSuite>("test") {
       useJUnitJupiter()
       dependencies {
+        implementation(libs.maven.core)
+
         implementation(platform(libs.junit.bom))
         implementation(libs.junit.jupiter.api)
         implementation(libs.junit.jupiter.params)
