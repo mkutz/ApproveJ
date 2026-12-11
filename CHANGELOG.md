@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v1.8.1
+
+### plugins
+
+* 🐛 **Stop publishing `maven-core` as a Maven plugin dependency**
+  The Maven plugin declared `maven-core` as a runtime dependency, even though Maven provides its core classes to plugins itself.
+  This exposed its transitive dependencies in the published POM, including a Guava version with a known vulnerability.
+  The plugin now only depends on `maven-plugin-api`.
+
+**Full Changelog**: https://github.com/mkutz/ApproveJ/compare/v1.8.0...v1.8.1
+
+
 ## v1.8.0
 
 ### spring-test
