@@ -11,7 +11,7 @@ junit5 = "5.14.5"
 junitPlatform5 = "1.14.5"
 maven = "3.10.3"
 spring-boot = "4.2.1"
-spring-framework = "7.1.0"
+spring-framework = "7.1.1"
 testcontainers = "2.0.5"
 wiremock = "3.13.3"
 
